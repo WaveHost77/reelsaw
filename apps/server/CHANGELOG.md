@@ -1,5 +1,11 @@
 # @reelsaw/server
 
+## 0.59.6
+
+### Patch Changes
+
+- [#471](https://github.com/osbytes/reelsaw/pull/471) [`4b086a7`](https://github.com/osbytes/reelsaw/commit/4b086a7de4dee1c0992542a3aa08bc85cb067a67) Thanks [@dillonstreator](https://github.com/dillonstreator)! - A dropped database connection no longer stops the server. A connection held by a running job, or one listening for changes, could end the whole process when Postgres closed it. That connection is now closed and replaced, and the job carries on or retries as usual.
+
 ## 0.59.5
 
 ### Patch Changes
