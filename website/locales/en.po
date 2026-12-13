@@ -299,12 +299,12 @@ msgid "$29/mo, or $14.50/mo billed yearly (Creator)"
 msgstr "$29/mo, or $14.50/mo billed yearly (Creator)"
 
 #: content/competitors.ts
-msgid "$29/mo, or $174/yr"
-msgstr "$29/mo, or $174/yr"
+msgid "$29/mo, or $348/yr"
+msgstr "$29/mo, or $348/yr"
 
 #: content/competitors.ts
-msgid "$29/mo, or $174/yr (Lite, 100 credits)"
-msgstr "$29/mo, or $174/yr (Lite, 100 credits)"
+msgid "$29/mo, or $348/yr (Lite, 100 credits)"
+msgstr "$29/mo, or $348/yr (Lite, 100 credits)"
 
 #: content/competitors.ts
 msgid "$39/mo, or $19.50/mo billed yearly ($234/yr)"
@@ -315,16 +315,16 @@ msgid "$39/mo, or $23/mo yearly"
 msgstr "$39/mo, or $23/mo yearly"
 
 #: content/competitors.ts
-msgid "$39/mo, or $234/yr"
-msgstr "$39/mo, or $234/yr"
+msgid "$39/mo, or $468/yr"
+msgstr "$39/mo, or $468/yr"
 
 #: content/competitors.ts
 msgid "$49.90/mo"
 msgstr "$49.90/mo"
 
 #: content/competitors.ts
-msgid "$49/mo, or $294/yr"
-msgstr "$49/mo, or $294/yr"
+msgid "$49/mo, or $588/yr"
+msgstr "$49/mo, or $588/yr"
 
 #: content/competitors.ts
 msgid "$59/mo, or $29.50/mo billed yearly ($354/yr)"
@@ -587,8 +587,8 @@ msgid "A creator or brand funds a campaign with a budget and a rate per 1,000 vi
 msgstr "A creator or brand funds a campaign with a budget and a rate per 1,000 views, plus rules: which sources, which platforms, what the clip must show or link."
 
 #: content/competitors.ts
-msgid "A free plan and three paid tiers measured in credits a month, with yearly billing at half price."
-msgstr "A free plan and three paid tiers measured in credits a month, with yearly billing at half price."
+msgid "A free plan and three paid tiers measured in credits a month. Yearly billing costs twelve months at the monthly price."
+msgstr "A free plan and three paid tiers measured in credits a month. Yearly billing costs twelve months at the monthly price."
 
 #: content/competitors.ts
 msgid "A free plan metered in credits (one credit per upload minute) and two paid tiers that remove the watermark and raise export quality to 4K."
