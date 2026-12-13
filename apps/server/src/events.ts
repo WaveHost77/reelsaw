@@ -3,6 +3,7 @@ import pg from "pg";
 import { and, count, desc, eq, gt, lt, lte, max, ne } from "drizzle-orm";
 import type { Config } from "./config.js";
 import { schema, type Db } from "./db/index.js";
+import { retireClient } from "./db/clients.js";
 import type { ProjectEvent, ProjectEventPayload, ProjectEventType } from "@reelsaw/shared";
 import type { EventRow } from "./db/schema.js";
 import { isProjectEventType } from "./event-types.js";
@@ -140,9 +141,7 @@ export function createEventBus(config: Config, db: Db, pool: pg.Pool, log: Logge
       await c.query(`LISTEN ${CHANNEL}`);
     } catch (err) {
       // a half-open client must not linger (or crash the process with an unhandled 'error' event)
-      c.removeAllListeners();
-      c.on("error", () => {});
-      void c.end().catch(() => {});
+      retireClient(c);
       throw err;
     }
     client = c;
@@ -159,11 +158,7 @@ export function createEventBus(config: Config, db: Db, pool: pg.Pool, log: Logge
     const dead = client;
     client = undefined;
     starting = undefined;
-    if (dead) {
-      dead.removeAllListeners();
-      dead.on("error", () => {});
-      void dead.end().catch(() => {});
-    }
+    if (dead) retireClient(dead);
     void (async () => {
       let attempt = 0;
       let delayMs = RECONNECT_MIN_MS;

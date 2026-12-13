@@ -11,6 +11,7 @@ import { sql } from "drizzle-orm";
 import { setTimeout as delay } from "node:timers/promises";
 import type { Pool } from "pg";
 import type { Db } from "./db/index.js";
+import { checkout } from "./db/clients.js";
 
 export const txLock = {
   /** project creation and the quota counts it depends on (quota.ts) */
@@ -70,7 +71,8 @@ export const sessionLock = {
 } as const;
 
 export async function withSessionLock<T>(pool: Pick<Pool, "connect">, key: string, fn: () => Promise<T>): Promise<{ ran: true; value: T } | { ran: false }> {
-  const client = await pool.connect();
+  const lease = await checkout(pool);
+  const { client } = lease;
   let held = false;
   try {
     const res = await client.query<{ ok: boolean }>("select pg_try_advisory_lock(hashtext($1)) as ok", [key]);
@@ -85,7 +87,7 @@ export async function withSessionLock<T>(pool: Pick<Pool, "connect">, key: strin
           () => false,
         )
       : true;
-    client.release(released ? undefined : true);
+    lease.release(!released);
   }
 }
 

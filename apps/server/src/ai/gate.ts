@@ -24,6 +24,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import type pg from "pg";
 import type { LanguageModelMiddleware } from "ai";
 import type { Logger } from "../log.js";
+import { checkout } from "../db/clients.js";
 import { slotWaitListener } from "./slot-wait.js";
 
 /** Default cap for a self-hosted server; cloud providers are unlimited unless PROVIDER_CONCURRENCY names them. */
@@ -128,7 +129,8 @@ export function createProviderGate(spec: string, compatName: string, isSelfHoste
         acquired();
         return await fn();
       }
-      const client = await pool.connect();
+      const lease = await checkout(pool);
+      const { client } = lease;
       const key = `provider:${provider}`;
       let slot = -1;
       let broken: Error | undefined;
@@ -155,7 +157,7 @@ export function createProviderGate(spec: string, compatName: string, isSelfHoste
       } finally {
         if (slot >= 0) await client.query("select pg_advisory_unlock(hashtext($1), $2)", [key, slot]).catch((err: Error) => (broken = err));
         // a connection whose unlock failed is closed, which frees the slot
-        client.release(broken);
+        lease.release(broken);
       }
     } finally {
       sem.release();

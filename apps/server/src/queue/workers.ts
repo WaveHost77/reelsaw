@@ -20,6 +20,7 @@ import { SLOT_CHECK_MS, hostStageSlots, stageModelLimit, stageSlots } from "./sl
 import type { Logger } from "../log.js";
 import { eq } from "drizzle-orm";
 import { schema } from "../db/index.js";
+import { checkout } from "../db/clients.js";
 import { inLocaleOf } from "../i18n.js";
 
 /**
@@ -110,7 +111,8 @@ export async function deferForCapacity(
   deferrals: number,
 ): Promise<boolean> {
   const { boss } = svc.queue;
-  const client = await svc.database.pool.connect();
+  const lease = await checkout(svc.database.pool);
+  const { client } = lease;
   const db = { executeSql: (text: string, values?: unknown[]) => client.query(text, values) };
   try {
     await client.query("begin");
@@ -140,7 +142,7 @@ export async function deferForCapacity(
     await client.query("rollback").catch(() => {});
     throw err;
   } finally {
-    client.release();
+    lease.release();
   }
 }
 

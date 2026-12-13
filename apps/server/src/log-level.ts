@@ -17,6 +17,7 @@ import pg from "pg";
 import { eq, sql } from "drizzle-orm";
 import type { Db } from "./db/index.js";
 import { schema } from "./db/index.js";
+import { retireClient } from "./db/clients.js";
 import { formatLogLevels, logControl, parseLogLevels, type LogLevel, type LogLevels, type Logger } from "./log.js";
 import { pluralWord } from "@reelsaw/shared";
 
@@ -113,8 +114,13 @@ export function createLogLevelSettings(
   async function listen() {
     if (stopped || !url) return;
     const c = new pg.Client({ connectionString: url });
+    let retired = false;
     const retry = () => {
-      c.removeAllListeners();
+      // once per client: its error, its end and a failed connect can all land here
+      if (retired) return;
+      retired = true;
+      // a dropped connection emits a second error as it ends: retireClient keeps a listener for it
+      retireClient(c);
       listener = undefined;
       if (!stopped) setTimeout(() => void listen(), 2000).unref();
     };
@@ -154,6 +160,8 @@ export function createLogLevelSettings(
     let ack: pg.Client | undefined;
     if (waitMs > 0 && url) {
       ack = new pg.Client({ connectionString: url });
+      // a connection that drops while the answers come in only ends the count early
+      ack.on("error", () => {});
       await ack.connect().catch(() => (ack = undefined));
       if (ack) {
         ack.on("notification", (m) => {
@@ -180,8 +188,7 @@ export function createLogLevelSettings(
       }
       if (seen > 0 && Date.now() - last > 400) break; // answers have stopped coming
     }
-    ack.removeAllListeners();
-    await ack.end().catch(() => {});
+    retireClient(ack);
     return ids.size;
   }
 
@@ -221,8 +228,7 @@ export function createLogLevelSettings(
     stop() {
       stopped = true;
       if (timer) clearInterval(timer);
-      listener?.removeAllListeners();
-      void listener?.end().catch(() => {});
+      if (listener) retireClient(listener);
     },
   };
 }
