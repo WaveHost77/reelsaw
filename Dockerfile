@@ -6,7 +6,7 @@
 # runs once on the build machine's own architecture ($BUILDPLATFORM).
 
 # ---------- models: downloaded once, natively ----------
-FROM --platform=$BUILDPLATFORM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS models
+FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS models
 RUN apk add --no-cache curl
 COPY scripts/download-models.sh /tmp/download-models.sh
 RUN sh /tmp/download-models.sh /models
@@ -90,7 +90,7 @@ RUN --mount=type=secret,id=sentry_auth_token,required=false \
 
 # ---------- server for one target architecture: drop the other platforms' native binaries ----------
 # A separate stage (not a RUN in `runtime`): deleting files in a later layer wouldn't shrink the image.
-FROM --platform=$BUILDPLATFORM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS server
+FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS server
 ARG TARGETARCH
 COPY --from=build /out/server /out/server
 RUN set -eu; \
