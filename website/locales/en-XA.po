@@ -299,11 +299,11 @@ msgid "$29/mo, or $14.50/mo billed yearly (Creator)"
 msgstr ""
 
 #: content/competitors.ts
-msgid "$29/mo, or $174/yr"
+msgid "$29/mo, or $348/yr"
 msgstr ""
 
 #: content/competitors.ts
-msgid "$29/mo, or $174/yr (Lite, 100 credits)"
+msgid "$29/mo, or $348/yr (Lite, 100 credits)"
 msgstr ""
 
 #: content/competitors.ts
@@ -315,7 +315,7 @@ msgid "$39/mo, or $23/mo yearly"
 msgstr ""
 
 #: content/competitors.ts
-msgid "$39/mo, or $234/yr"
+msgid "$39/mo, or $468/yr"
 msgstr ""
 
 #: content/competitors.ts
@@ -323,7 +323,7 @@ msgid "$49.90/mo"
 msgstr ""
 
 #: content/competitors.ts
-msgid "$49/mo, or $294/yr"
+msgid "$49/mo, or $588/yr"
 msgstr ""
 
 #: content/competitors.ts
@@ -587,7 +587,7 @@ msgid "A creator or brand funds a campaign with a budget and a rate per 1,000 vi
 msgstr ""
 
 #: content/competitors.ts
-msgid "A free plan and three paid tiers measured in credits a month, with yearly billing at half price."
+msgid "A free plan and three paid tiers measured in credits a month. Yearly billing costs twelve months at the monthly price."
 msgstr ""
 
 #: content/competitors.ts

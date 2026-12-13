@@ -299,12 +299,12 @@ msgid "$29/mo, or $14.50/mo billed yearly (Creator)"
 msgstr "$29/мес или $14.50/мес при годовой оплате (Creator)"
 
 #: content/competitors.ts
-msgid "$29/mo, or $174/yr"
-msgstr "$29/мес или $174/год"
+msgid "$29/mo, or $348/yr"
+msgstr ""
 
 #: content/competitors.ts
-msgid "$29/mo, or $174/yr (Lite, 100 credits)"
-msgstr "$29/мес или $174/год (Lite, 100 кредитов)"
+msgid "$29/mo, or $348/yr (Lite, 100 credits)"
+msgstr ""
 
 #: content/competitors.ts
 msgid "$39/mo, or $19.50/mo billed yearly ($234/yr)"
@@ -315,16 +315,16 @@ msgid "$39/mo, or $23/mo yearly"
 msgstr "$39/мес или $23/мес при годовой оплате"
 
 #: content/competitors.ts
-msgid "$39/mo, or $234/yr"
-msgstr "$39/мес или $234/год"
+msgid "$39/mo, or $468/yr"
+msgstr ""
 
 #: content/competitors.ts
 msgid "$49.90/mo"
 msgstr "$49.90/мес"
 
 #: content/competitors.ts
-msgid "$49/mo, or $294/yr"
-msgstr "$49/мес или $294/год"
+msgid "$49/mo, or $588/yr"
+msgstr ""
 
 #: content/competitors.ts
 msgid "$59/mo, or $29.50/mo billed yearly ($354/yr)"
@@ -587,8 +587,8 @@ msgid "A creator or brand funds a campaign with a budget and a rate per 1,000 vi
 msgstr "Креатор или бренд финансирует кампанию: бюджет и ставка за 1 000 просмотров плюс правила — какие источники, какие платформы, что клип должен показывать или куда ссылаться."
 
 #: content/competitors.ts
-msgid "A free plan and three paid tiers measured in credits a month, with yearly billing at half price."
-msgstr "Бесплатный тариф и три платных, счёт в кредитах в месяц, годовая оплата за полцены."
+msgid "A free plan and three paid tiers measured in credits a month. Yearly billing costs twelve months at the monthly price."
+msgstr ""
 
 #: content/competitors.ts
 msgid "A free plan metered in credits (one credit per upload minute) and two paid tiers that remove the watermark and raise export quality to 4K."

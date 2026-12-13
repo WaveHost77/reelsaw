@@ -14,6 +14,7 @@ const OPUS_CHECKED = "2026-12-08";
 const KLAP_CHECKED = "2026-12-09";
 const VIZARD_CHECKED = "2026-12-10";
 const SUBMAGIC_CHECKED = "2026-12-11";
+const QUSO_CHECKED = "2026-12-13";
 
 const pickReelsawMeter = t(msg`You clip long sources every week: self-host with no meter, or hosted Starter at $12/mo for 100 source minutes, watermark-free.`);
 
@@ -582,7 +583,7 @@ export const COMPETITORS: Competitor[] = [
     name: "quso.ai",
     site: "https://quso.ai",
     pricingUrl: "https://quso.ai/pricing",
-    checked: CHECKED,
+    checked: QUSO_CHECKED,
     metaTitle: t(msg`Open-source quso.ai (vidyo.ai) alternative with no credits`),
     metaDescription: t(
       msg`Reelsaw vs quso.ai (formerly vidyo.ai): quso meters credits (75 free a month, from $29/mo); Reelsaw is self-hosted open source, no credits, no watermark.`,
@@ -594,18 +595,18 @@ export const COMPETITORS: Competitor[] = [
       ),
     ],
     pricing: {
-      summary: t(msg`A free plan and three paid tiers measured in credits a month, with yearly billing at half price.`),
+      summary: t(msg`A free plan and three paid tiers measured in credits a month. Yearly billing costs twelve months at the monthly price.`),
       plans: [
         { name: t(msg`Free`), price: "$0", includes: t(msg`75 credits a month, 720p render, TikTok publishing, 7-day data retention`) },
-        { name: t(msg`Lite`), price: t(msg`$29/mo, or $174/yr`), includes: t(msg`100 credits, unlimited 1080p clips, advanced editor, 10 GB storage`) },
+        { name: t(msg`Lite`), price: t(msg`$29/mo, or $348/yr`), includes: t(msg`100 credits, unlimited 1080p clips, advanced editor, 10 GB storage`) },
         {
           name: t(msg`Essential`),
-          price: t(msg`$39/mo, or $234/yr`),
+          price: t(msg`$39/mo, or $468/yr`),
           includes: t(msg`300 credits, scheduling to 7 platforms, AI filler and silence removal, content planner, 25 GB`),
         },
         {
           name: t(msg`Growth`),
-          price: t(msg`$49/mo, or $294/yr`),
+          price: t(msg`$49/mo, or $588/yr`),
           includes: t(msg`600 credits, brand kit and templates, AI assistant, social analytics, priority support, 75 GB`),
         },
       ],
@@ -613,7 +614,7 @@ export const COMPETITORS: Competitor[] = [
     },
     glance: { openSource: "no", selfHost: "no", local: "no" },
     them: {
-      entry: t(msg`$29/mo, or $174/yr (Lite, 100 credits)`),
+      entry: t(msg`$29/mo, or $348/yr (Lite, 100 credits)`),
       free: t(msg`Yes: 75 credits a month at 720p with a watermark, 7-day retention`),
       watermark: t(msg`On the free plan ('720p with a quso.ai watermark'); not listed on paid plans`),
       openSource: t(msg`No`),
@@ -647,7 +648,7 @@ export const COMPETITORS: Competitor[] = [
       {
         q: t(msg`Is quso.ai the same as vidyo.ai?`),
         a: t(
-          msg`Yes, vidyo.ai was renamed quso.ai. Its pricing on ${{ checked: CHECKED }} ran from a 75-credit free plan (720p with a quso.ai watermark) to a $49-a-month Growth plan with 600 credits.`,
+          msg`Yes, vidyo.ai was renamed quso.ai. Its pricing on ${{ checked: QUSO_CHECKED }} ran from a 75-credit free plan (720p with a quso.ai watermark) to a $49-a-month Growth plan with 600 credits.`,
         ),
       },
       {
@@ -658,7 +659,7 @@ export const COMPETITORS: Competitor[] = [
       },
     ],
     sources: [
-      { href: "https://quso.ai/pricing", label: t(msg`quso.ai pricing, checked ${{ checked: CHECKED }}`) },
+      { href: "https://quso.ai/pricing", label: t(msg`quso.ai pricing, checked ${{ checked: QUSO_CHECKED }}`) },
       { href: "https://github.com/osbytes/reelsaw#readme", label: t(msg`Reelsaw README and source`) },
     ],
   },
