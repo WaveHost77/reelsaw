@@ -214,6 +214,11 @@ project already hit the problem it prevents.
 - **Locks have names.** Every advisory lock is taken through `locks.ts` (`txLock.quota(userId)`,
   `txLock.billing(userId)`, …), never by spelling a key string at the call site, so two paths that
   must exclude each other cannot drift apart.
+- **A Postgres client always has an `error` listener.** node-postgres turns a dropped connection
+  into an `error` event, and one with no listener ends the process. A pooled client loses the pool's
+  listener while checked out, so every checkout is `checkout(pool)` from `db/clients.ts`, and a
+  dedicated (LISTEN) client is put away with `retireClient`, never a bare `removeAllListeners()`
+  (test/pg-clients.test.ts).
 - **Don't rebuild what exists.** Before writing a utility, matcher, parser, retry loop or UI
   primitive, look in this order: something in the repo already does it (`apps/*/src/lib`,
   `components`, `packages/shared`, the `reelsaw` CLI); a dependency already in a `package.json`

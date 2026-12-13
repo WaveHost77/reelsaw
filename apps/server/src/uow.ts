@@ -14,6 +14,7 @@ import type pg from "pg";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { schema, type Db } from "./db/index.js";
+import { checkout } from "./db/clients.js";
 import { EVENTS_CHANNEL } from "./events.js";
 import { USER_RERUN_QUEUES, type Queue, type QueueName, type JobData } from "./queue/boss.js";
 import type { Logger } from "./log.js";
@@ -177,7 +178,8 @@ export function createUnitOfWork(
   eventHandlers?: { handlers: readonly EventHandlerMap[]; deps: () => EventHandlerDeps },
 ): RunInTx {
   const once: RunInTx = async (fn) => {
-    const client = await pool.connect();
+    const lease = await checkout(pool);
+    const { client } = lease;
     const after: Array<() => Promise<unknown> | unknown> = [];
     const emitted: EmittedEvent[] = [];
     /** jobs a person asked for in this unit (product analytics, sent after commit) */
@@ -261,7 +263,7 @@ export function createUnitOfWork(
       await client.query("ROLLBACK").catch(() => {});
       throw err;
     } finally {
-      client.release();
+      lease.release();
     }
     // committed: every event is also a log line carrying its ids and who did it, so a log alone tells the
     // story. This is the one place events are logged: an emit site does not log the same fact again.

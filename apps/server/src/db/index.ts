@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import * as schema from "./schema.js";
 import type { Logger } from "../log.js";
 import { gauge } from "../metrics.js";
+import { checkout } from "./clients.js";
 
 export type Db = NodePgDatabase<typeof schema>;
 export { schema };
@@ -125,7 +126,8 @@ export function createDatabase(
       const folder = ["../drizzle", "../../drizzle"].map((p) => path.resolve(here, p)).find((p) => existsSync(path.join(p, "meta/_journal.json")));
       if (!folder) throw new Error(`migrations folder not found near ${here}`);
       // app and every scaled worker boot at once after a pull; one migrates, the rest wait and find nothing to do
-      const client = await pool.connect();
+      const lease = await checkout(pool);
+      const { client } = lease;
       try {
         // waiting for the process that migrates, and a long index build, are not runaway queries
         await client.query("set statement_timeout = 0");
@@ -143,7 +145,7 @@ export function createDatabase(
         await client.query("select pg_advisory_unlock($1)", [MIGRATE_LOCK]).catch(() => {});
         // back to what every pooled connection runs with
         await client.query(`reset lock_timeout; ${sessionSql(statementTimeoutMs)}`).catch(() => {});
-        client.release();
+        lease.release();
       }
     },
     get poolMax() {
