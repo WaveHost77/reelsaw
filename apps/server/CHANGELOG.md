@@ -1,5 +1,11 @@
 # @reelsaw/server
 
+## 0.59.5
+
+### Patch Changes
+
+- [#468](https://github.com/osbytes/reelsaw/pull/468) [`372d3ba`](https://github.com/osbytes/reelsaw/commit/372d3ba82c744112d4b37d28eefa5d4a701d922e) Thanks [@dillonstreator](https://github.com/dillonstreator)! - When fetching part of a link's video fails, the `yt-dlp proxy failed` log line now says why ffmpeg stopped (a 403 from the media host, a 407 from the proxy) instead of only "ffmpeg exited with code 1". An exit the media host refuses this way is now set aside for a while like any other refused exit, rather than tried first every time.
+
 ## 0.59.4
 
 ### Patch Changes
