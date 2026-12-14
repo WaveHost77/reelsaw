@@ -440,6 +440,8 @@ export const assetLayerSchema = clipOverlayBase.omit({ kind: true, text: true, s
   kind: z.literal("asset"),
   assetId: z.string().min(1).max(100).describe("Library asset id (search_assets with source library): an image, an animation or a video"),
   loop: z.boolean().optional().describe("Repeat a video / animation while its window is open (default: on for GIF and animated WebP, off for videos)"),
+  freeze: z.boolean().optional().describe("Pause the clip while this plays"),
+  sound: z.boolean().optional().describe("Play this video's own sound while its window is open (default off)"),
 });
 /** A line of text drawn with the caption font and plate. */
 export const textLayerSchema = clipOverlayBase
