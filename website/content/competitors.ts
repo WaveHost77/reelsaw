@@ -15,6 +15,7 @@ const KLAP_CHECKED = "2026-12-09";
 const VIZARD_CHECKED = "2026-12-10";
 const SUBMAGIC_CHECKED = "2026-12-11";
 const QUSO_CHECKED = "2026-12-13";
+const OPENSHORTS_CHECKED = "2026-12-14";
 
 const pickReelsawMeter = t(msg`You clip long sources every week: self-host with no meter, or hosted Starter at $12/mo for 100 source minutes, watermark-free.`);
 
@@ -668,7 +669,7 @@ export const COMPETITORS: Competitor[] = [
     name: "OpenShorts",
     site: "https://www.openshorts.app",
     pricingUrl: "https://www.openshorts.app/#/pricing",
-    checked: CHECKED,
+    checked: OPENSHORTS_CHECKED,
     metaTitle: t(msg`OpenShorts alternative that runs fully local`),
     metaDescription: t(
       msg`Both are open-source AI clippers with MCP. Reelsaw runs fully local with no API keys or any provider; OpenShorts needs Gemini for layouts and silent videos.`,
@@ -679,11 +680,11 @@ export const COMPETITORS: Competitor[] = [
         msg`Reelsaw exists for two reasons: the whole pipeline should run on your own hardware with no API key, and every model in it should be swappable for any vendor. OpenShorts is the other open-source clipper, and it gets most of the way there: MIT core, Docker Compose, an MCP server, and a local or OpenAI-compatible option for moment picking. Gemini is still required for layout picking and for silent videos, so a key and a Google account stay in the loop for those steps.`,
       ),
       t(
-        msg`OpenShorts is wider: dubbing, AI UGC videos, a YouTube studio, publishing. Reelsaw is deeper on the thing both tools are for, turning long video into good clips: how moments are ranked, how filler cuts are verified, what the editor can override, and how a shared install runs. Both sell a hosted version at the same prices (Free, then $12, $29 and $59 a month, metered in minutes of source video). If the core capability and control over it are what you are choosing on, Reelsaw is the stronger pick; the rest of this page shows why, and where OpenShorts wins instead.`,
+        msg`OpenShorts is wider: dubbing, AI UGC videos, a YouTube studio, and Autopilot for every new upload on a YouTube channel. Reelsaw is deeper on the thing both tools are for, turning long video into good clips: how moments are ranked, how filler cuts are verified, what the editor can override, and how a shared install runs. Both sell a hosted version at the same monthly prices (Free, then $12, $29 and $59 a month, metered in minutes of source video), with different allowances. If the core capability and control over it are what you are choosing on, Reelsaw is the stronger pick; the rest of this page shows why, and where OpenShorts wins instead.`,
       ),
     ],
     pricing: {
-      summary: t(msg`Both are free to self-host, and both sell a hosted version at the same four price points, metered in minutes of source video.`),
+      summary: t(msg`Both are free to self-host, and both sell a hosted version at the same four monthly price points, metered in minutes of source video.`),
       plans: [
         {
           name: t(msg`Reelsaw self-hosted`),
@@ -710,11 +711,13 @@ export const COMPETITORS: Competitor[] = [
           name: t(msg`OpenShorts Cloud`),
           price: t(msg`Free, then $12, $29 or $59/mo`),
           includes: t(
-            msg`Free: first video up to 60 minutes, then 20 minutes a month, with a watermark and 2 to 4 clips a video. Starter $12: 100 minutes. Creator $29: 300 minutes. Pro $59: 750 minutes. Paid plans: no watermark, up to 15 clips a video, auto-posting and Autopilot; Gemini key included`,
+            msg`Free: first video up to 30 minutes, then 20 minutes a month, with a watermark, the 2 to 4 best clips of each video (the first 2 downloadable) kept 7 days. Starter $12, monthly only: 150 minutes. Creator $29, or $14/mo billed yearly ($168): 300 minutes. Pro $59, or $49/mo billed yearly ($590): 750 minutes and a priority queue. Paid plans: no watermark, unused minutes roll over, up to 15 clips a video, auto-posting, Autopilot and a brand kit; Gemini key included. A one-off 60-minute pack is $9`,
           ),
         },
       ],
-      note: t(msg`The hosted prices are the same on purpose: pick on the pipeline and the licence, not the bill.`),
+      note: t(
+        msg`The monthly prices match; the allowances differ. Reelsaw gives a longer free first video (60 minutes against 30) and two months free on yearly billing; OpenShorts gives more Starter minutes (150 against 100), rolls unused minutes over, and discounts yearly Creator and Pro further.`,
+      ),
     },
     glance: { openSource: "yes", selfHost: "yes", local: "partly" },
     them: {
@@ -722,10 +725,12 @@ export const COMPETITORS: Competitor[] = [
         msg`Partly. Moment picking can use a local OpenAI-compatible server, but Gemini is still needed for layout picking and silent videos, so a Google API key stays required`,
       ),
       providers: t(
-        msg`Gemini by default for picking, layout, scripts and thumbnails; any OpenAI-compatible server for moment picking only. Transcription is faster-whisper (or Parakeet) in-process; dubbing needs ElevenLabs`,
+        msg`Gemini by default for picking, layout, scripts and thumbnails; any OpenAI-compatible server for moment picking only, and optional xAI routing for clips, titles and text. Transcription is faster-whisper (or Parakeet) in-process; dubbing needs ElevenLabs`,
       ),
       entry: t(msg`$0 self-hosted (Gemini still needed for layout picking and silent videos); hosted Free, then $12, $29 or $59/mo`),
-      free: t(msg`Self-hosted: everything. Cloud: first video up to 60 minutes, then 20 minutes a month, with a watermark and 2 to 4 clips a video`),
+      free: t(
+        msg`Self-hosted: everything. Cloud: first video up to 30 minutes, then 20 minutes a month, with a watermark, 2 to 4 clips a video and the first 2 downloadable`,
+      ),
       watermark: t(msg`None self-hosted; on the free cloud plan`),
       openSource: t(msg`MIT core; cloud/ directory under a commercial licence. Python and FastAPI, React frontend`),
       selfHost: t(msg`Yes, Docker Compose; optional CUDA override`),
@@ -735,18 +740,23 @@ export const COMPETITORS: Competitor[] = [
       fillers: t(msg`Not listed`),
       dubbing: t(msg`Yes: ElevenLabs, 30+ languages, your own key`),
       publishing: t(
-        msg`Yes, through Upload-Post: TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky, with scheduling; YouTube title and thumbnail studio`,
+        msg`Yes, through Upload-Post: TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky, with scheduling; Autopilot clips new YouTube uploads and schedules the best clips (paid Cloud plans); YouTube title and thumbnail studio`,
       ),
-      agents: t(msg`MCP server, REST API with webhooks, CLI, agent skill`),
+      agents: t(msg`MCP server (the hosted one signs in with OAuth as a Claude or ChatGPT connector), REST API with webhooks, CLI, agent skill`),
       cap: t(msg`None self-hosted; metered on Cloud`),
       accounts: t(msg`Hosted accounts with API keys; self-hosted dashboard`),
     },
     betterAt: [
-      t(msg`Breadth beyond clipping: voice dubbing, AI UGC videos with lip-synced actors, a YouTube title and thumbnail studio, and one-click publishing.`),
+      t(
+        msg`Breadth beyond clipping: voice dubbing, AI UGC videos with lip-synced actors, a YouTube title and thumbnail studio, and Autopilot, which clips each new upload on a YouTube channel and schedules the best clips.`,
+      ),
       t(msg`An optional Parakeet transcription backend (NVIDIA NeMo), about twice as fast as Whisper on the same card.`),
-      t(msg`A larger community: about 9.8k GitHub stars when checked.`),
+      t(msg`A larger community: about 10.6k GitHub stars when checked.`),
     ],
-    pickThem: [t(msg`You want dubbing, UGC generation or direct publishing from the same tool.`), t(msg`You prefer a Python stack to extend.`)],
+    pickThem: [
+      t(msg`You want dubbing, UGC generation or hands-off clipping of every new YouTube upload from the same tool.`),
+      t(msg`You prefer a Python stack to extend.`),
+    ],
     pickReelsaw: [
       t(
         msg`No API key, ever: the one-command installer sets up Ollama and a local Whisper, and alignment and face detection run on-device. OpenShorts can pick moments locally; Gemini is still required for layout picking and silent videos.`,
@@ -775,7 +785,7 @@ export const COMPETITORS: Competitor[] = [
       {
         q: t(msg`Can OpenShorts run fully offline without any API key?`),
         a: t(
-          msg`Not according to its README on ${{ checked: CHECKED }}: moment picking can use a local OpenAI-compatible server, but Gemini is still needed for layout picking and for silent videos. Reelsaw runs the whole pipeline locally with Ollama and a local Whisper, which is what its installer sets up by default.`,
+          msg`Not according to its README on ${{ checked: OPENSHORTS_CHECKED }}: moment picking can use a local OpenAI-compatible server, but Gemini is still needed for layout picking and for silent videos. Reelsaw runs the whole pipeline locally with Ollama and a local Whisper, which is what its installer sets up by default.`,
         ),
       },
       {
@@ -805,16 +815,16 @@ export const COMPETITORS: Competitor[] = [
       {
         q: t(msg`Do both have MCP servers?`),
         a: t(
-          msg`Yes. Both can be driven from Claude Code, Claude Desktop, Cursor or a script. OpenShorts also has a REST API with webhooks and a pip-installable CLI; Reelsaw's CLI is an operator tool inside the container, and its MCP server can use OAuth so claude.ai connectors sign in through the browser.`,
+          msg`Yes. Both can be driven from Claude Code, Claude Desktop, Cursor or a script. OpenShorts also has a REST API with webhooks and a pip-installable CLI; its hosted MCP server also signs in with OAuth as a Claude or ChatGPT connector. Reelsaw's CLI is an operator tool inside the container, and its MCP server can use OAuth too, so claude.ai connectors sign in through the browser.`,
         ),
       },
     ],
     sources: [
       {
         href: "https://github.com/mutonby/openshorts",
-        label: t(msg`OpenShorts README, checked ${{ checked: CHECKED }} (Gemini requirement, providers, hardware, hosted pricing)`),
+        label: t(msg`OpenShorts README, checked ${{ checked: OPENSHORTS_CHECKED }} (Gemini requirement, providers, hardware, features)`),
       },
-      { href: "https://www.openshorts.app/#/pricing", label: t(msg`OpenShorts hosted pricing, checked ${{ checked: CHECKED }}`) },
+      { href: "https://www.openshorts.app/#/pricing", label: t(msg`OpenShorts hosted pricing, checked ${{ checked: OPENSHORTS_CHECKED }}`) },
       { href: "/pricing", label: t(msg`Reelsaw hosted pricing`) },
       { href: "https://github.com/osbytes/reelsaw#readme", label: t(msg`Reelsaw README and source`) },
     ],
