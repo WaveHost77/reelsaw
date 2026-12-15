@@ -2048,8 +2048,8 @@ msgid "Free AI clip generator with no watermark: which clippers are really free"
 msgstr "Free AI clip generator with no watermark: which clippers are really free"
 
 #: content/guides.ts
-msgid "Free AI clip generator, no watermark: 8 tools compared"
-msgstr "Free AI clip generator, no watermark: 8 tools compared"
+msgid "Free AI clip generators, no watermark: 8 compared"
+msgstr "Free AI clip generators, no watermark: 8 compared"
 
 #: content/links.ts
 msgid "Free clip generator, no watermark"
@@ -3725,8 +3725,8 @@ msgid "Podcast to shorts without paying by the minute"
 msgstr "Podcast to shorts without paying by the minute"
 
 #: content/guides.ts
-msgid "Podcast to shorts: speaker reframing, filler cuts, no meter"
-msgstr "Podcast to shorts: speaker reframing, filler cuts, no meter"
+msgid "Podcast to shorts: speaker reframing, filler cuts"
+msgstr "Podcast to shorts: speaker reframing, filler cuts"
 
 #: content/guides.ts
 msgid "Podcasts are the worst case for per-minute pricing: long episodes, two or three faces, and a lot of 'um' between the good parts. Reelsaw was built around that shape: it chunks long transcripts without losing the middle, stacks speakers when it cannot pick one, and cuts fillers with cuts it has checked."
@@ -4187,8 +4187,8 @@ msgid "Reelsaw vs OpenShorts: fully local, and any model you want"
 msgstr "Reelsaw vs OpenShorts: fully local, and any model you want"
 
 #: app/alternatives/page.tsx
-msgid "Reelsaw vs Opus Clip, Klap, Vizard, Submagic and more"
-msgstr "Reelsaw vs Opus Clip, Klap, Vizard, Submagic and more"
+msgid "Reelsaw vs Opus Clip, Klap, Vizard and more"
+msgstr "Reelsaw vs Opus Clip, Klap, Vizard and more"
 
 #: content/competitors.ts
 msgid "Reelsaw vs Opus Clip: a self-hosted, open-source AI clipper with no watermark and no credits, compared with Opus Clip's Free, $15 and $29 plans."
@@ -5073,8 +5073,8 @@ msgid "Usage: minutes processed, storage used, model calls and their cost, which
 msgstr "Usage: minutes processed, storage used, model calls and their cost, which the app shows you and we use for the plan limits."
 
 #: app/pricing/page.tsx
-msgid "Use app.reelsaw.com from $0: a Free plan, then Starter $12, Creator $29 and Pro $59 a month, metered in minutes of source video. Or self-host Reelsaw for $0."
-msgstr "Use app.reelsaw.com from $0: a Free plan, then Starter $12, Creator $29 and Pro $59 a month, metered in minutes of source video. Or self-host Reelsaw for $0."
+msgid "Use app.reelsaw.com from $0: a Free plan, then Starter $12, Creator $29 and Pro $59 a month, metered in minutes of source video, or self-host for $0."
+msgstr "Use app.reelsaw.com from $0: a Free plan, then Starter $12, Creator $29 and Pro $59 a month, metered in minutes of source video, or self-host for $0."
 
 #: app/(guides)/[slug]/opengraph-image.tsx
 #: app/(guides)/[slug]/page.tsx

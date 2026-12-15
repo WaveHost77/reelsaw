@@ -14,7 +14,7 @@ const FREE_GUIDE = GUIDE_NAV.find((l) => l.href === "/free-ai-clip-generator-no-
 
 const title = t(msg`Pricing: start free hosted, or self-host for $0`);
 const description = t(
-  msg`Use app.reelsaw.com from $0: a Free plan, then Starter $12, Creator $29 and Pro $59 a month, metered in minutes of source video. Or self-host Reelsaw for $0.`,
+  msg`Use app.reelsaw.com from $0: a Free plan, then Starter $12, Creator $29 and Pro $59 a month, metered in minutes of source video, or self-host for $0.`,
 );
 
 export const metadata: Metadata = {
