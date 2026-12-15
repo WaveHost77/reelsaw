@@ -7,6 +7,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { freezePieces, jumpCutGraph, HOLD_SRC_SEC } from "../src/pipeline/render.js";
+import { freezeWindows, renderedSec } from "@reelsaw/shared";
 
 const piece = (start: number, end: number, holdSec?: number) => ({ start, end, ...(holdSec ? { holdSec } : {}) });
 
@@ -125,5 +126,40 @@ describe("jumpCutGraph with a hold piece", () => {
     const graph = jumpCutGraph([piece(0, 10)], 10, ["[0:v]"], chainOf);
     assert.doesNotMatch(graph, /tpad/);
     assert.match(graph, /\[0:a\]atrim=start=0\.000:end=10\.000/);
+  });
+});
+
+describe("freezeWindows (shared: the render and the editor preview hold the same spans)", () => {
+  const asset = (id: string, start: number, end: number, freeze?: boolean) => ({
+    kind: "asset" as const,
+    id,
+    assetId: "a",
+    start,
+    end,
+    x: 0.5,
+    y: 0.5,
+    ...(freeze ? { freeze } : {}),
+  });
+  const clip = { startSec: 100, endSec: 130 };
+
+  it("clamps to the clip, merges overlaps and ignores layers that do not freeze", () => {
+    const ws = freezeWindows([asset("a", 95, 102, true), asset("b", 101.5, 104, true), asset("c", 110, 112), asset("d", 120, 125, true)], clip);
+    assert.deepEqual(ws, [
+      { start: 100, end: 104 },
+      { start: 120, end: 125 },
+    ]);
+  });
+
+  it("drops a window that reaches into the cold open", () => {
+    const ws = freezeWindows([asset("a", 101, 103, true), asset("b", 120, 122, true)], clip, { startSec: 102, endSec: 108 });
+    assert.deepEqual(ws, [{ start: 120, end: 122 }]);
+  });
+});
+
+describe("renderedSec", () => {
+  it("is the source span before a render, and the file's own length after", () => {
+    assert.equal(renderedSec({ startSec: 10, endSec: 70 }), 60);
+    const diagnostics = { outDurationSec: 62.5, bumpers: { introSec: 2, outroSec: 3 }, teaser: { sec: 4 } } as Parameters<typeof renderedSec>[0]["diagnostics"];
+    assert.equal(renderedSec({ startSec: 10, endSec: 70, diagnostics }), 71.5);
   });
 });

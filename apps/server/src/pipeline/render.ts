@@ -80,6 +80,8 @@ import {
   CLIP_AUDIO_DEFAULTS,
   clipLayers,
   isStickerAsset,
+  freezeWindows,
+  MIN_FREEZE_SEC,
   type AssetLayer,
   type TextLayer,
   type AudioLayer,
@@ -880,15 +882,15 @@ export async function renderClip(ctx: StageContext, clipId: string, jobGen?: num
   const freezeAssets = assetLayers.filter((l) => !!l.freeze);
   const freezeLoaded = await loadOverlays(ctx, project.userId, freezeAssets, clip.startSec, duration, plan.mapTime, clip.id, log);
   const freezeLoadedIds = new Set(freezeLoaded.items.map((o) => o.id));
-  const freezeWindows = mergeRanges(
-    freezeAssets
-      .filter((l) => freezeLoadedIds.has(l.id))
-      .map((l) => ({ start: Math.max(0, l.start - clip.startSec), end: Math.min(duration, l.end - clip.startSec) })),
-  ).filter((w) => w.end - w.start >= 0.05);
+  // the windows the editor preview holds too (freezeWindows, shared), on the clip's own clock
+  const loadedFreezes = freezeAssets.filter((l) => freezeLoadedIds.has(l.id));
+  const body = { startSec: clip.startSec, endSec: clip.startSec + duration };
+  const relative = (ws: Array<{ start: number; end: number }>) => ws.map((w) => ({ start: w.start - clip.startSec, end: w.end - clip.startSec }));
+  const allFreezes = freezeWindows(loadedFreezes, body);
+  const usableFreezes = relative(freezeWindows(loadedFreezes, body, clip.teaser));
   const teaserRange = clip.teaser ? { start: clip.teaser.startSec - clip.startSec, end: clip.teaser.endSec - clip.startSec } : null;
-  const usableFreezes = teaserRange ? freezeWindows.filter((w) => w.end <= teaserRange.start + 0.001 || w.start >= teaserRange.end - 0.001) : freezeWindows;
-  if (usableFreezes.length < freezeWindows.length)
-    log.warn({ skipped: freezeWindows.length - usableFreezes.length }, "freeze window reaches into the cold open; frozen there as an ordinary overlay");
+  if (usableFreezes.length < allFreezes.length)
+    log.warn({ skipped: allFreezes.length - usableFreezes.length }, "freeze window reaches into the cold open; frozen there as an ordinary overlay");
   const frozen = freezePieces(built, usableFreezes, teaserRange);
   const pieces = frozen.pieces;
   const holdSecTotal = frozen.holds.reduce((n, h) => n + h.sec, 0);
@@ -2118,7 +2120,7 @@ export function freezePieces<P extends { start: number; end: number; holdSec?: n
   pieces: ReadonlyArray<P>,
   windows: ReadonlyArray<{ start: number; end: number }>,
   teaser: { start: number; end: number } | null,
-  minHold = 0.2,
+  minHold = MIN_FREEZE_SEC,
 ): { pieces: P[]; holds: BodyHold[] } {
   let out = [...pieces];
   const holds: BodyHold[] = [];

@@ -47,8 +47,17 @@ nothing skipped, nothing lost. The classic TV insert, one layer field away.
    pattern interrupt" template is now a banner with a Proportional window and freeze on.
 
 ## What the user sees
-- **Clip editor, Layers lane**: an asset layer's inspector has a "Pause the video while this plays"
-  toggle (asset layers only). On the canvas the frame under a paused span shows the held frame.
+- **Clip editor, Layers lane**: an asset layer's inspector has a "Pause the video while it plays"
+  toggle (asset layers only) and, on a video, "Play this video's sound".
+- **Clip editor, preview**: playback holds the frame too. When it reaches a freeze window the source
+  stops on the window's first frame while the layer plays (with its sound, when asked), then goes on
+  from there; the music keeps playing through the hold. The windows are the render's
+  (`freezeWindows`, shared), held for their own length: the preview plays the source, so a jump cut
+  inside a window does not shorten its hold there. Paused, a freeze layer shows in its window so it can
+  be placed.
+- **Length**: a freeze makes the video longer than its source span. Posting checks a platform's length
+  limit against the rendered file (`renderedSec`: body with holds, cold open, intro and outro), as the
+  export manifest's `renderedDurationSec` does.
 - **MCP / CLI**: the field rides the existing clip-layers shapes (`update_project` / clip update,
   `save_layer_template`); no new tool, the list keeps its budget.
 
