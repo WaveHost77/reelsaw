@@ -357,7 +357,8 @@ export interface MediaTools {
   /** `proxyId`: the YTDLP_PROXY candidate that served it, "direct" with no pool, "explicit" when `args` carry `--proxy` */
   /**
    * `--download-sections` in `args` makes ffmpeg fetch the media, so the proxy is chosen for ffmpeg (`withFfmpegProxy`:
-   * an https:// proxy through a localhost bridge, SOCKS never); read from the arguments so no caller can forget it.
+   * https:// and credentialed http:// proxies through a localhost bridge, SOCKS never); read from the arguments so no
+   * caller can forget it.
    */
   /**
    * `download`: where the files land and the most one file may grow to, or "none" for a lookup (`--no-download`).
