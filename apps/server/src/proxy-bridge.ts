@@ -1,10 +1,15 @@
 /**
- * A localhost HTTP proxy that tunnels every request over TLS to one HTTPS proxy, for ffmpeg.
+ * A localhost HTTP proxy that forwards every request to one upstream proxy (HTTPS over TLS, or plain HTTP), for ffmpeg.
  *
  * yt-dlp hands `--download-sections` to ffmpeg, and ffmpeg only honours a proxy whose URL starts with `http://`
  * (libavformat tls.c): with an `https://` proxy it silently connects straight to the media host. yt-dlp's own
  * requests still went through the proxy, so the media URL is signed for the proxy's exit IP and the direct fetch
  * from this server is refused. Giving yt-dlp this bridge instead keeps both on the same exit.
+ *
+ * With an `http://` upstream the bridge is about credentials: ffmpeg sends its first CONNECT without them and adds
+ * them only after a `407` challenge, so a proxy that answers an unauthenticated CONNECT with anything else (a `400`)
+ * fails every section as "Server returned 400 Bad Request" against the media URL. The bridge answers ffmpeg's
+ * challenge itself and sends the upstream's credentials on every request.
  *
  * Bound to 127.0.0.1 with a random credential, open for one yt-dlp process (`withFfmpegProxy` in ytdlp-proxy.ts).
  */
@@ -48,14 +53,15 @@ function readHead(socket: net.Socket): Promise<{ head: string; rest: Buffer } | 
 }
 
 /**
- * Open a bridge to `upstream` (an `https://` proxy URL, userinfo percent-encoded as in any URL). `tlsOptions` is for
- * tests (a self-signed upstream); production uses the system trust store.
+ * Open a bridge to `upstream` (an `https://` or `http://` proxy URL, userinfo percent-encoded as in any URL).
+ * `tlsOptions` is for tests (a self-signed upstream); production uses the system trust store.
  */
 export async function openProxyBridge(upstream: string, tlsOptions: tls.ConnectionOptions = {}): Promise<ProxyBridge> {
   const u = new URL(upstream);
-  if (u.protocol !== "https:") throw new Error("openProxyBridge: the upstream must be an https:// proxy");
+  if (u.protocol !== "https:" && u.protocol !== "http:") throw new Error("openProxyBridge: the upstream must be an https:// or http:// proxy");
+  const secure = u.protocol === "https:";
   const host = u.hostname.replace(/^\[|\]$/g, "");
-  const port = Number(u.port || 443);
+  const port = Number(u.port || (secure ? 443 : 80));
   const upstreamAuth = u.username || u.password ? basic(decodeURIComponent(u.username), decodeURIComponent(u.password)) : null;
   const token = randomBytes(16).toString("hex");
   const expected = basic("reelsaw", token);
@@ -84,9 +90,9 @@ export async function openProxyBridge(upstream: string, tlsOptions: tls.Connecti
       const isConnect = /^CONNECT\s/i.test(requestLine);
       // a plain-HTTP request carries its credential per request: one request per connection keeps every one authorised
       const head = [requestLine, ...kept, ...(upstreamAuth ? [`Proxy-Authorization: ${upstreamAuth}`] : []), ...(isConnect ? [] : ["Connection: close"])];
-      const up = tls.connect({ host, port, ...(net.isIP(host) ? {} : { servername: host }), ...tlsOptions });
+      const up = secure ? tls.connect({ host, port, ...(net.isIP(host) ? {} : { servername: host }), ...tlsOptions }) : net.connect({ host, port });
       track(up);
-      up.once("secureConnect", () => {
+      up.once(secure ? "secureConnect" : "connect", () => {
         up.write(head.join("\r\n") + HEAD_END);
         if (req.rest.length) up.write(req.rest);
         client.pipe(up);
