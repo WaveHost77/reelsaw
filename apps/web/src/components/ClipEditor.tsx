@@ -783,8 +783,18 @@ function LivePreview({
   useEffect(() => {
     if (source instanceof HTMLVideoElement) source.volume = level;
   }, [source, level]);
+  // during a hold the captions stay on the moment before it: the render's words from the hold on come after it
+  const captionTime = heldSec >= 0 ? t - 0.001 : t;
   return (
-    <VerticalPreview {...props} framing={framing} assetOverlays={assetOverlays} zoom={zoomAt(t)} time={t - rangeStart} playing={playing} veil={1 - level} />
+    <VerticalPreview
+      {...props}
+      framing={framing}
+      assetOverlays={assetOverlays}
+      zoom={zoomAt(t)}
+      time={captionTime - rangeStart}
+      playing={playing}
+      veil={1 - level}
+    />
   );
 }
 
