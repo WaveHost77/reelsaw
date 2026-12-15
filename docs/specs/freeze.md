@@ -27,8 +27,9 @@ nothing skipped, nothing lost. The classic TV insert, one layer field away.
 4. **Timing stays in the clip's clock.** The window is `start`/`end` in absolute source seconds like
    every layer; jump cuts inside the window shorten the hold accordingly (the hold is the window's
    post-cut length, at least 0.2 s — a shorter window renders as an ordinary overlay, skipped with a
-   reason). Overlapping freeze windows merge into one hold. The held frame is the last kept frame before
-   the window: a window that starts inside a cut holds the frame the viewer was already looking at.
+   reason). Overlapping freeze windows merge into one hold. The held frame is the frame at the window's
+   start: a window that starts inside a cut holds the first kept frame after the cut, where the body
+   would have resumed.
 5. **One graph, the cut path.** The renderer splits the body's pieces at the freeze boundaries and
    inserts a hold piece (one source frame, `tpad=stop_mode=clone`, held for the window's length; its
    audio is silence of the same length). `jumpCutGraph` concats it like any piece, so crossfades,

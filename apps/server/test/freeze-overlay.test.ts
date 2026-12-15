@@ -91,12 +91,34 @@ describe("jumpCutGraph with a hold piece", () => {
     });
     // the held frame: one frame trimmed, cloned for the rest of the hold, clamped to the hold's length
     assert.match(graph, /trim=start=4\.000:end=4\.033,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=1\.967,trim=duration=2\.000/);
-    // the hold's audio is silence shaped like the source's
-    assert.match(graph, /anullsrc=r=44100:cl=mono,atrim=end=2\.000/);
+    // the hold's audio is silence shaped like the source's, XF longer for the crossfade (not the last piece)
+    assert.match(graph, /anullsrc=r=44100:cl=mono,atrim=end=2\.020/);
     // the window's own content still plays, after the hold
     assert.match(graph, /trim=start=4\.000:end=10\.000/);
     // three video pieces still concat
     assert.match(graph, /concat=n=3:v=1:a=0/);
+  });
+
+  it("keeps the sound as long as the picture across holds (crossfades consume the overlaps)", () => {
+    const XF = 0.02;
+    for (const plan of [
+      [piece(0, 4), piece(4, 4 + HOLD_SRC_SEC, 2), piece(4, 10)],
+      [piece(0, 3), piece(3, 3 + HOLD_SRC_SEC, 1.5), piece(3, 6), piece(6, 6 + HOLD_SRC_SEC, 2.5)],
+    ]) {
+      const graph = jumpCutGraph(
+        plan,
+        10,
+        plan.map(() => "[0:v]"),
+        chainOf,
+      );
+      const audio = graph
+        .split(";")
+        .map((p) => /atrim=(?:start=([\d.]+):)?end=([\d.]+),asetpts=PTS-STARTPTS\[a\d+\]$/.exec(p))
+        .filter((m): m is RegExpExecArray => !!m)
+        .reduce((n, m) => n + Number(m[2]) - Number(m[1] ?? 0), 0);
+      const video = plan.reduce((n, pc) => n + (pc.holdSec ?? pc.end - pc.start), 0);
+      assert.ok(Math.abs(audio - XF * (plan.length - 1) - video) < 0.002, `audio ${audio} vs video ${video}`);
+    }
   });
 
   it("a normal piece is unchanged when no hold is present", () => {

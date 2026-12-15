@@ -874,10 +874,15 @@ export async function renderClip(ctx: StageContext, clipId: string, jobGen?: num
   // freeze layers (docs/specs/freeze.md): the body holds the frame it had when a freeze window opens, the layer
   // plays over the held frame, and the body continues where it stopped — the window's content is delayed, never
   // dropped. One reaching into the cold open is skipped: the teaser replays the body's pieces on its own clock,
-  // and a hold inside it would show the same seconds twice.
+  // and a hold inside it would show the same seconds twice. A freeze layer whose file can't be used is skipped
+  // like any overlay and holds nothing: its assets load first, on the post-cut clock, and shift by the holds below.
+  const assetLayers = layers.filter((l): l is AssetLayer => l.kind === "asset");
+  const freezeAssets = assetLayers.filter((l) => !!l.freeze);
+  const freezeLoaded = await loadOverlays(ctx, project.userId, freezeAssets, clip.startSec, duration, plan.mapTime, clip.id, log);
+  const freezeLoadedIds = new Set(freezeLoaded.items.map((o) => o.id));
   const freezeWindows = mergeRanges(
-    layers
-      .filter((l): l is AssetLayer => l.kind === "asset" && !!l.freeze)
+    freezeAssets
+      .filter((l) => freezeLoadedIds.has(l.id))
       .map((l) => ({ start: Math.max(0, l.start - clip.startSec), end: Math.min(duration, l.end - clip.startSec) })),
   ).filter((w) => w.end - w.start >= 0.05);
   const teaserRange = clip.teaser ? { start: clip.teaser.startSec - clip.startSec, end: clip.teaser.endSec - clip.startSec } : null;
@@ -1038,23 +1043,21 @@ export async function renderClip(ctx: StageContext, clipId: string, jobGen?: num
   );
   // overlays (logos, stickers, b-roll) from the library, in post-cut body time; an unusable one is skipped.
   // A freeze layer's window maps without its own hold: the banner starts when the body freezes (the hold is
-  // its window's post-cut length) and runs exactly that long.
-  const assetLayers = layers.filter((l): l is AssetLayer => l.kind === "asset");
+  // its window's post-cut length) and runs exactly that long. It shifts by the holds that end at or before
+  // its start: that skips its own hold (also when its window opens inside a cut, where the hold starts at the
+  // next kept piece), and for one that held nothing (cold open, too short) it equals `bodyTime`.
   const plainAssets = assetLayers.filter((l) => !l.freeze);
-  const freezeAssets = assetLayers.filter((l) => !!l.freeze);
-  const freezeMapOf = (l: AssetLayer): ((t: number) => number) => {
-    const a = Math.max(0, l.start - clip.startSec);
-    const own = frozen.holds.findIndex((h) => a >= h.at - 1e-9 && a < h.end);
-    const prior = frozen.holds.slice(0, own < 0 ? frozen.holds.length : own).reduce((n, h) => n + h.sec, 0);
-    return (t) => plan.mapTime(t) + prior;
-  };
   const overlayItems = await loadOverlays(ctx, project.userId, plainAssets, clip.startSec, duration, bodyTime, clip.id, log);
-  for (const l of freezeAssets) {
-    const one = await loadOverlays(ctx, project.userId, [l], clip.startSec, duration, freezeMapOf(l), clip.id, log);
-    for (const item of one.items) item.freeze = true;
-    overlayItems.items.push(...one.items);
-    overlayItems.skipped.push(...one.skipped);
+  const freezeStartOf = new Map(freezeAssets.map((l) => [l.id, Math.max(0, l.start - clip.startSec)]));
+  for (const item of freezeLoaded.items) {
+    const a = freezeStartOf.get(item.id) ?? 0;
+    const shift = frozen.holds.reduce((n, h) => (h.end <= a + 1e-9 ? n + h.sec : n), 0);
+    item.start = Number((item.start + shift).toFixed(3));
+    item.end = Number((item.end + shift).toFixed(3));
+    item.freeze = true;
   }
+  overlayItems.items.push(...freezeLoaded.items);
+  overlayItems.skipped.push(...freezeLoaded.skipped);
   // background music from the library, mixed under the speech (ducked); an unusable track is skipped like an overlay
   const music = await loadMusic(
     ctx,
@@ -1187,6 +1190,12 @@ export async function renderClip(ctx: StageContext, clipId: string, jobGen?: num
       graph += `;${srcHasAudio ? "[0:a:0]anull[ca]" : `anullsrc=r=48000:cl=stereo,atrim=end=${duration.toFixed(3)}[ca]`}`;
       bodyAudio = "[ca]";
     }
+    if (withMusic) {
+      graph += `;${musicMix(music, 1 + nOverlayInputs, bodyAudio, outDuration)}`;
+      bodyAudio = "[mixed]";
+      audioMap = ["-map", bodyAudio];
+    }
+    // after the music: the bed ducks under speech only, never under a banner's own sound (docs/specs/freeze.md)
     if (withSound) {
       const parts = soundBanners.map((o, k) => {
         const idx = composited.indexOf(o);
@@ -1202,11 +1211,6 @@ export async function renderClip(ctx: StageContext, clipId: string, jobGen?: num
       parts.push(`${labels.join("")}amix=inputs=${labels.length}:duration=first:normalize=0[bam]`);
       graph += `;${parts.join(";")}`;
       bodyAudio = "[bam]";
-      audioMap = ["-map", bodyAudio];
-    }
-    if (withMusic) {
-      graph += `;${musicMix(music, 1 + nOverlayInputs, bodyAudio, outDuration)}`;
-      bodyAudio = "[mixed]";
       audioMap = ["-map", bodyAudio];
     }
     if (withTail) {
@@ -2175,7 +2179,9 @@ export function jumpCutGraph(
       const held =
         `${srcLabels[i]}fps=${CLIP_FPS},trim=start=${pc.start.toFixed(3)}:end=${(pc.start + HOLD_SRC_SEC).toFixed(3)},setpts=PTS-STARTPTS,` +
         `tpad=stop_mode=clone:stop_duration=${Math.max(0, pc.holdSec - HOLD_SRC_SEC).toFixed(3)},trim=duration=${pc.holdSec.toFixed(3)},setpts=PTS-STARTPTS`;
-      const silent = `anullsrc=r=${silence.rate}:cl=${silence.channels === 1 ? "mono" : "stereo"},atrim=end=${pc.holdSec.toFixed(3)},asetpts=PTS-STARTPTS`;
+      // like `aEnd`: every audio piece but the last runs XF longer, so the crossfade consumes it and the sound stays in sync
+      const aLen = i < pieces.length - 1 ? pc.holdSec + XF : pc.holdSec;
+      const silent = `anullsrc=r=${silence.rate}:cl=${silence.channels === 1 ? "mono" : "stereo"},atrim=end=${aLen.toFixed(3)},asetpts=PTS-STARTPTS`;
       return `${held}[${tag}t${i}];${chainOf(i)}[${tag}v${i}];${silent}[${tag}a${i}]`;
     }
     return (
