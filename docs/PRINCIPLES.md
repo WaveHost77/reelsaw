@@ -9,6 +9,10 @@ project already hit the problem it prevents.
 - **Decide automatically; settings are overrides.** If the app can work something out (framing,
   slides vs. captions, which text to hide), it does, explains what it chose, and offers a one-click
   override where the user is looking. A new setting needs a reason the app can't decide.
+- **A feature earns its place.** Before how it is built, whether it belongs: whose job, the evidence,
+  the automatic version, what it costs every surface forever, and the honest case against
+  ([FEATURES.md](FEATURES.md), Part 1). Reelsaw makes finished shorts with the decisions made for
+  you; a feature that turns it into a general editor needs a stronger case.
 - **A wrong automatic edit is worse than a missed one.** Destructive automation (jump cuts,
   blurring, deleting) favours precision. Anything uncertain goes to review instead of being applied.
 - **The user's decisions are durable.** Their fixes, cuts and rejections survive re-runs of the
@@ -588,6 +592,12 @@ nothing below hurts yet; every rule exists because a query or screen we already 
   needs to decide (for example the intro/outro a clip will actually render with and where it came
   from), and write tools say what they changed and what still needs a re-render, in the same plain
   language the UI uses. Inputs are zod schemas; results are structured.
+- **The editor preview is a surface too.** What the editor shows and plays is what renders. The
+  logic that decides it (a span, a window, a curve) lives once in `packages/shared` and both the
+  renderer and the preview call it (`planTeaser`, `planPunchIns`); where the preview cannot match
+  (it plays the source, so it does not apply jump cuts), the spec says so, and so does the UI where a
+  user would be surprised. A shape several surfaces read gets a field ledger (`layer-surfaces.ts`)
+  so a new field cannot be ignored by one of them. The whole pass is [FEATURES.md](FEATURES.md).
 - **Integrations go through MCP, not around it.** Automations, other apps and scripts use the MCP
   endpoint (or the CLI on the box), never the database or internal routes, so every path gets the
   same guards, events and runs.
