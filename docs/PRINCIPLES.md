@@ -588,6 +588,12 @@ nothing below hurts yet; every rule exists because a query or screen we already 
   needs to decide (for example the intro/outro a clip will actually render with and where it came
   from), and write tools say what they changed and what still needs a re-render, in the same plain
   language the UI uses. Inputs are zod schemas; results are structured.
+- **The editor preview is a surface too.** What the editor shows and plays is what renders. The
+  logic that decides it (a span, a window, a curve) lives once in `packages/shared` and both the
+  renderer and the preview call it (`planTeaser`, `planPunchIns`); where the preview cannot match
+  (it plays the source, so it does not apply jump cuts), the spec says so, and so does the UI where a
+  user would be surprised. A shape several surfaces read gets a field ledger (`layer-surfaces.ts`)
+  so a new field cannot be ignored by one of them. The whole pass is [FEATURES.md](FEATURES.md).
 - **Integrations go through MCP, not around it.** Automations, other apps and scripts use the MCP
   endpoint (or the CLI on the box), never the database or internal routes, so every path gets the
   same guards, events and runs.
