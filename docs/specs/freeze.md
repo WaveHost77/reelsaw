@@ -58,19 +58,23 @@ nothing skipped, nothing lost. The classic TV insert, one layer field away.
 - **Length**: a freeze makes the video longer than its source span. Posting checks a platform's length
   limit against the rendered file (`renderedSec`: body with holds, cold open, intro and outro), as the
   export manifest's `renderedDurationSec` does.
-- **MCP / CLI**: the field rides the existing clip-layers shapes (`update_project` / clip update,
-  `save_layer_template`); no new tool, the list keeps its budget.
+- **MCP / CLI**: the fields ride the existing clip-layers shapes (`update_clip { layers }`,
+  `save_layer_template`); no new tool, the list keeps its budget. The CLI adds one with
+  `reelsaw clip-layers <projectId> <clipId> --add <assetId> --from <sec> --to <sec> --freeze [--sound]`.
 
 ## Surfaces
 | what | web | tRPC | MCP | CLI |
 |---|---|---|---|---|
-| set on a layer | layer inspector toggle | `clips.update` layers | `update_project { layers }` / clip layers | `clips set --layers` |
+| set on a layer | layer inspector toggles | `clips.update` layers | `update_clip { layers: [{ …, freeze, sound }] }` | `reelsaw clip-layers … --add <assetId> --freeze [--sound]`, or `--set` JSON |
+| on every clip | template editor toggle | layer templates | `save_layer_template` / `apply_layer_template` | `reelsaw templates set --layers` |
 
 ## Must-be
 - A freeze never fails a render: an unusable window (too short after cuts, inside the teaser, entirely
   cut away) degrades to an ordinary overlay or is skipped with `clip.overlay_skipped`, like every layer.
 - The audio stays in sync: the hold's silence is exactly as long as the held video, and the concat seam
-  keeps the existing crossfade behaviour.
+  keeps the existing crossfade behaviour. The `av-sync` eval's `freeze-around-cuts` case renders two
+  freezes around jump cuts with the render's graph and holds it: output length = cut clip + holds, each
+  hold one still and silent frame, and the pieces after it in step with their sound.
 
 ## Open
 - Snapping a freeze's start to the nearest speech gap (the cut refiner already finds quiet points), so a
