@@ -9,6 +9,10 @@ project already hit the problem it prevents.
 - **Decide automatically; settings are overrides.** If the app can work something out (framing,
   slides vs. captions, which text to hide), it does, explains what it chose, and offers a one-click
   override where the user is looking. A new setting needs a reason the app can't decide.
+- **A feature earns its place.** Before how it is built, whether it belongs: whose job, the evidence,
+  the automatic version, what it costs every surface forever, and the honest case against
+  ([FEATURES.md](FEATURES.md), Part 1). Reelsaw makes finished shorts with the decisions made for
+  you; a feature that turns it into a general editor needs a stronger case.
 - **A wrong automatic edit is worse than a missed one.** Destructive automation (jump cuts,
   blurring, deleting) favours precision. Anything uncertain goes to review instead of being applied.
 - **The user's decisions are durable.** Their fixes, cuts and rejections survive re-runs of the

@@ -29,12 +29,13 @@ Thanks for helping. A few things keep the project easy to run and easy to licens
 
 ## Adding a feature
 
-[docs/FEATURES.md](docs/FEATURES.md) is the pass a feature goes through so it fits the product: one
-shared plan for the render and the editor preview, every surface (web, MCP, CLI), the code that reads
+[docs/FEATURES.md](docs/FEATURES.md) is how a feature is judged and landed. First whether it belongs
+in Reelsaw at all: whose job, the evidence, the automatic version, the cost, and the honest case
+against. Then whether it fits in: one shared plan for the render and the editor preview, every surface (web, MCP, CLI), the code that reads
 what you changed, graceful failure, proof on a local stack, and public copy. For anything beyond a
 small change, start with a spec from [docs/specs/TEMPLATE.md](docs/specs/TEMPLATE.md) as a draft PR,
 so the shape is agreed before the work is done twice. The `feature-cohesion` skill in
-`.agents/skills/` runs the same pass with an agent. None of this is a gate on contributing: open the
+`.agents/skills/` runs both parts with an agent, on a feature request, a spec or a PR. None of this is a gate on contributing: open the
 PR you have and a reviewer will help with the rest.
 
 ## Pull requests

@@ -5,6 +5,9 @@ A feature follows docs/FEATURES.md; #343 and #452 are good examples of the descr
 
 ## What and why
 
+## Why it belongs
+<!-- For a feature: whose job, the evidence, the case against, and the verdict (docs/FEATURES.md Part 1). Link the spec or issue if it is there. -->
+
 ## Default
 <!-- For a feature: the default, and whether existing clips change on their next render. -->
 
@@ -20,6 +23,7 @@ A feature follows docs/FEATURES.md; #343 and #452 are good examples of the descr
 - [ ] One concern, about 400 changed lines or fewer (generated files aside); commits signed off (`git commit -s`)
 - [ ] Typecheck both apps, `pnpm format && pnpm lint && pnpm guards`, the tests that cover the change
 - [ ] A fix names its class, fixes the siblings, and adds the strongest guard that fits (PRINCIPLES.md, Process)
+- [ ] A feature: the fit questions were answered honestly, including the case against
 - [ ] A feature: the logic both the render and the editor preview use lives once in `packages/shared`
 - [ ] A feature: reachable over MCP and the CLI through the same service code as the screen
 - [ ] A feature: the code that reads what you changed (templates, exports, lengths, limits…) was checked

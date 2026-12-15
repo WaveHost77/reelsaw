@@ -1,14 +1,16 @@
 # <Feature>: <one line on what the user gets>
 
 <!-- Copy to docs/specs/<feature>.md. Keep what applies; for a section that does not, write one line saying why.
-     The pass behind these sections is docs/FEATURES.md. -->
+     Fit is docs/FEATURES.md Part 1; the rest is Part 2. -->
 
 ## Job
 When I <situation>, I want <outcome>, so that <why it matters>. What people do today instead.
 
-## Prior art
-How other tools do it (or that none does, and what is closest), with links. What to copy, what to avoid,
-and where the pattern is known to backfire.
+## Fit
+Docs/FEATURES.md Part 1, answered as a skeptic: whose job and the evidence; toward the promise or away;
+the automatic version; the cost forever; a smaller or existing way; what other products show (sources,
+dates); the strongest case against. End with the verdict (build / build smaller / reshape / outside the
+core / not now) and why.
 
 ## Decisions
 1. **<Shape>.** A field on an existing object, a setting, a stage? Why that and not a new kind or tool.
