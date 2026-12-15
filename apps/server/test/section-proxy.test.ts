@@ -98,9 +98,11 @@ describe("section downloads go through the same exit as yt-dlp", () => {
     assert.equal(ffmpegCanUse({ url: "socks5h://pi.lan:1080" }), false);
   });
 
-  it("withFfmpegProxy passes http:// and direct through, refuses SOCKS, and bridges https:// for the call only", async () => {
+  it("withFfmpegProxy passes direct and credential-less http:// through, refuses SOCKS, and bridges the rest for the call only", async () => {
     assert.equal(await withFfmpegProxy(null, async (p) => p), null);
-    assert.equal(await withFfmpegProxy("http://u:p@gw.example:823", async (p) => p), "http://u:p@gw.example:823");
+    assert.equal(await withFfmpegProxy("http://gw.example:823", async (p) => p), "http://gw.example:823");
+    // ffmpeg sends credentials only after a 407, so a credentialed http:// proxy is bridged like an https:// one
+    assert.match((await withFfmpegProxy("http://u:p@gw.example:823", async (p) => p)) ?? "", /^http:\/\/reelsaw:[0-9a-f]+@127\.0\.0\.1:\d+$/);
     await assert.rejects(
       withFfmpegProxy("socks5h://pi.lan:1080", async (p) => p),
       NoEligibleProxyError,
@@ -203,6 +205,69 @@ describe("https proxy bridge", () => {
     } finally {
       await bridge.close();
     }
+  });
+});
+
+describe("http proxy bridge", () => {
+  // a plain-HTTP proxy that answers a CONNECT without credentials with 400, not 407: ffmpeg, which sends
+  // credentials only after a 407 challenge, would fail every section with "Server returned 400 Bad Request"
+  const user = "login__cr.us;sessid.a1b2c3d4;sessttl.60";
+  const pass = "p@ss:w%rd";
+  const want = `Basic ${Buffer.from(`${user}:${pass}`).toString("base64")}`;
+  const seenAuth: string[] = [];
+  let echoPort = 0;
+  let upstreamPort = 0;
+  const echo = net.createServer((s) => s.pipe(s));
+  const upstream = net.createServer((c) => {
+    let head = "";
+    c.setEncoding("latin1");
+    const onData = (d: string) => {
+      head += d;
+      const at = head.indexOf("\r\n\r\n");
+      if (at < 0) return;
+      c.off("data", onData);
+      const auth = /^proxy-authorization:\s*(.*)$/im.exec(head.slice(0, at))?.[1]?.trim() ?? "";
+      seenAuth.push(auth);
+      if (auth !== want) return void c.end("HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\n\r\n");
+      const [h = "", p = ""] = (head.split(" ")[1] ?? "").split(":");
+      const t = net.connect(Number(p), h, () => {
+        c.write("HTTP/1.1 200 Connection established\r\n\r\n");
+        const rest = head.slice(at + 4);
+        if (rest) t.write(rest, "latin1");
+        c.pipe(t).pipe(c);
+      });
+      t.on("error", () => c.destroy());
+    };
+    c.on("data", onData);
+  });
+
+  before(async () => {
+    echoPort = await listen(echo);
+    upstreamPort = await listen(upstream);
+  });
+  after(() => {
+    echo.close();
+    upstream.close();
+  });
+
+  it("a proxy that refuses an unauthenticated CONNECT with 400 turns away a client that waits for a 407", async () => {
+    const got = await connectThrough(`http://127.0.0.1:${upstreamPort}`, `127.0.0.1:${echoPort}`, "x", false);
+    assert.match(got.status, / 400 /);
+  });
+
+  it("tunnels a CONNECT over plain TCP, sending the upstream's percent-encoded credentials up front", async () => {
+    const url = `http://${encodeURIComponent(user)}:${encodeURIComponent(pass)}@127.0.0.1:${upstreamPort}`;
+    const bridged = await withFfmpegProxy(url, async (proxy) => {
+      assert.match(proxy ?? "", /^http:\/\/reelsaw:[0-9a-f]+@127\.0\.0\.1:\d+$/);
+      // the first ask without the bridge's credential gets the 407 that makes ffmpeg retry, and reaches nothing
+      const before = seenAuth.length;
+      assert.match((await connectThrough(proxy ?? "", `127.0.0.1:${echoPort}`, "x", false)).status, / 407 /);
+      assert.equal(seenAuth.length, before);
+      return connectThrough(proxy ?? "", `127.0.0.1:${echoPort}`, "hello through the http bridge");
+    });
+    assert.match(bridged.status, / 200 /);
+    assert.equal(bridged.body, "hello through the http bridge");
+    assert.equal(seenAuth.at(-1), want);
   });
 });
 

@@ -11,7 +11,7 @@ import { Header } from "@/components/header";
 import { SITE } from "@/lib/site";
 import { socialMeta } from "@/lib/social-meta";
 
-const title = t(msg`Reelsaw vs Opus Clip, Klap, Vizard, Submagic and more`);
+const title = t(msg`Reelsaw vs Opus Clip, Klap, Vizard and more`);
 const description = t(
   msg`Reelsaw, the open-source AI clipper, compared with Opus Clip, Klap, Vizard, Submagic, 2short.ai, quso.ai and OpenShorts: prices, free tiers and watermarks.`,
 );

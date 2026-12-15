@@ -7,7 +7,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "free-ai-clip-generator-no-watermark",
     visual: { kind: "clips" },
-    metaTitle: t(msg`Free AI clip generator, no watermark: 8 tools compared`),
+    metaTitle: t(msg`Free AI clip generators, no watermark: 8 compared`),
     metaDescription: t(
       msg`Which free AI clip makers watermark your clips? Opus Clip, Vizard, 2short.ai, Klap and more compared, and a free open-source clipper that never adds one.`,
     ),
@@ -366,7 +366,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "podcast-to-shorts",
     visual: { kind: "reframe", file: "podcast-11" },
-    metaTitle: t(msg`Podcast to shorts: speaker reframing, filler cuts, no meter`),
+    metaTitle: t(msg`Podcast to shorts: speaker reframing, filler cuts`),
     metaDescription: t(
       msg`Turn long podcast episodes into vertical clips that follow the active speaker, with filler cuts you can review and no per-minute price. Open source.`,
     ),

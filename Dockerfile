@@ -17,8 +17,8 @@ FROM node:24-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00
 # then the linux `yt-dlp` line of that release's SHA2-256SUMS file, and update both args (and THIRD_PARTY.md).
 # CI reads both lines as written (.github/workflows/ci.yml) to run test/live-filter.test.ts on the same yt-dlp.
 # The `yt-dlp` file is a Python zipapp, the same for amd64 and arm64.
-ARG YTDLP_VERSION=2026.08.19
-ARG YTDLP_SHA256=1fa6733c37ea6fb51c99ad8fe785e7b7e5f3246c9b980230329d4fb72ed8d4d6
+ARG YTDLP_VERSION=2026.12.12
+ARG YTDLP_SHA256=64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf
 ENV DATA_DIR=/data \
     FACE_MODEL_PATH=/app/server/models/yunet-2026may.onnx \
     TEXT_MODEL_PATH=/app/server/models/ppocrv4-det.onnx \

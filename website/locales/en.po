@@ -615,8 +615,8 @@ msgid "A language model scores every standalone moment"
 msgstr "A language model scores every standalone moment"
 
 #: content/competitors.ts
-msgid "A larger community: about 9.8k GitHub stars when checked."
-msgstr "A larger community: about 9.8k GitHub stars when checked."
+msgid "A larger community: about 10.6k GitHub stars when checked."
+msgstr "A larger community: about 10.6k GitHub stars when checked."
 
 #: components/feature-tabs.tsx
 msgid "A layout for every shot, not one crop for the whole video"
@@ -1050,8 +1050,8 @@ msgid "Billing: your Stripe customer id, plan and subscription status. Card numb
 msgstr "Billing: your Stripe customer id, plan and subscription status. Card numbers never reach us; Stripe holds them."
 
 #: content/competitors.ts
-msgid "Both are free to self-host, and both sell a hosted version at the same four price points, metered in minutes of source video."
-msgstr "Both are free to self-host, and both sell a hosted version at the same four price points, metered in minutes of source video."
+msgid "Both are free to self-host, and both sell a hosted version at the same four monthly price points, metered in minutes of source video."
+msgstr "Both are free to self-host, and both sell a hosted version at the same four monthly price points, metered in minutes of source video."
 
 #: content/competitors.ts
 msgid "Both are open-source AI clippers with MCP. Reelsaw runs fully local with no API keys or any provider; OpenShorts needs Gemini for layouts and silent videos."
@@ -1078,8 +1078,8 @@ msgid "Breadcrumb"
 msgstr "Breadcrumb"
 
 #: content/competitors.ts
-msgid "Breadth beyond clipping: voice dubbing, AI UGC videos with lip-synced actors, a YouTube title and thumbnail studio, and one-click publishing."
-msgstr "Breadth beyond clipping: voice dubbing, AI UGC videos with lip-synced actors, a YouTube title and thumbnail studio, and one-click publishing."
+msgid "Breadth beyond clipping: voice dubbing, AI UGC videos with lip-synced actors, a YouTube title and thumbnail studio, and Autopilot, which clips each new upload on a YouTube channel and schedules the best clips."
+msgstr "Breadth beyond clipping: voice dubbing, AI UGC videos with lip-synced actors, a YouTube title and thumbnail studio, and Autopilot, which clips each new upload on a YouTube channel and schedules the best clips."
 
 #: content/use-cases.ts
 msgid "Bring your own models: the language, transcription and alignment models are each any provider, or fully local with Ollama and Whisper."
@@ -2048,8 +2048,8 @@ msgid "Free AI clip generator with no watermark: which clippers are really free"
 msgstr "Free AI clip generator with no watermark: which clippers are really free"
 
 #: content/guides.ts
-msgid "Free AI clip generator, no watermark: 8 tools compared"
-msgstr "Free AI clip generator, no watermark: 8 tools compared"
+msgid "Free AI clip generators, no watermark: 8 compared"
+msgstr "Free AI clip generators, no watermark: 8 compared"
 
 #: content/links.ts
 msgid "Free clip generator, no watermark"
@@ -2097,8 +2097,8 @@ msgid "Free, then $12, $29 or $59/mo"
 msgstr "Free, then $12, $29 or $59/mo"
 
 #: content/competitors.ts
-msgid "Free: first video up to 60 minutes, then 20 minutes a month, with a watermark and 2 to 4 clips a video. Starter $12: 100 minutes. Creator $29: 300 minutes. Pro $59: 750 minutes. Paid plans: no watermark, up to 15 clips a video, auto-posting and Autopilot; Gemini key included"
-msgstr "Free: first video up to 60 minutes, then 20 minutes a month, with a watermark and 2 to 4 clips a video. Starter $12: 100 minutes. Creator $29: 300 minutes. Pro $59: 750 minutes. Paid plans: no watermark, up to 15 clips a video, auto-posting and Autopilot; Gemini key included"
+msgid "Free: first video up to 30 minutes, then 20 minutes a month, with a watermark, the 2 to 4 best clips of each video (the first 2 downloadable) kept 7 days. Starter $12, monthly only: 150 minutes. Creator $29, or $14/mo billed yearly ($168): 300 minutes. Pro $59, or $49/mo billed yearly ($590): 750 minutes and a priority queue. Paid plans: no watermark, unused minutes roll over, up to 15 clips a video, auto-posting, Autopilot and a brand kit; Gemini key included. A one-off 60-minute pack is $9"
+msgstr "Free: first video up to 30 minutes, then 20 minutes a month, with a watermark, the 2 to 4 best clips of each video (the first 2 downloadable) kept 7 days. Starter $12, monthly only: 150 minutes. Creator $29, or $14/mo billed yearly ($168): 300 minutes. Pro $59, or $49/mo billed yearly ($590): 750 minutes and a priority queue. Paid plans: no watermark, unused minutes roll over, up to 15 clips a video, auto-posting, Autopilot and a brand kit; Gemini key included. A one-off 60-minute pack is $9"
 
 #: content/competitors.ts
 msgid "Free: first video up to 60 minutes, then 20 minutes a month, with a watermark. Starter $12: 100 minutes. Creator $29: 300 minutes. Pro $59: 750 minutes and the top of the queue. Paid plans start jobs ahead of Free. No watermark on paid plans; yearly is two months free"
@@ -2175,8 +2175,8 @@ msgid "Gemini (or a local OpenAI-compatible model) picks 3 to 15 moments per vid
 msgstr "Gemini (or a local OpenAI-compatible model) picks 3 to 15 moments per video in one pass"
 
 #: content/competitors.ts
-msgid "Gemini by default for picking, layout, scripts and thumbnails; any OpenAI-compatible server for moment picking only. Transcription is faster-whisper (or Parakeet) in-process; dubbing needs ElevenLabs"
-msgstr "Gemini by default for picking, layout, scripts and thumbnails; any OpenAI-compatible server for moment picking only. Transcription is faster-whisper (or Parakeet) in-process; dubbing needs ElevenLabs"
+msgid "Gemini by default for picking, layout, scripts and thumbnails; any OpenAI-compatible server for moment picking only, and optional xAI routing for clips, titles and text. Transcription is faster-whisper (or Parakeet) in-process; dubbing needs ElevenLabs"
+msgstr "Gemini by default for picking, layout, scripts and thumbnails; any OpenAI-compatible server for moment picking only, and optional xAI routing for clips, titles and text. Transcription is faster-whisper (or Parakeet) in-process; dubbing needs ElevenLabs"
 
 #: content/guides.ts
 msgid "Gemini by default; any OpenAI-compatible server for moment picking only"
@@ -2955,11 +2955,14 @@ msgstr "MCP server (OAuth optional), operator CLI"
 msgid "MCP server (Streamable HTTP, OAuth optional), signed webhooks and an operator CLI, on every plan including hosted Free"
 msgstr "MCP server (Streamable HTTP, OAuth optional), signed webhooks and an operator CLI, on every plan including hosted Free"
 
+#: content/competitors.ts
+msgid "MCP server (the hosted one signs in with OAuth as a Claude or ChatGPT connector), REST API with webhooks, CLI, agent skill"
+msgstr "MCP server (the hosted one signs in with OAuth as a Claude or ChatGPT connector), REST API with webhooks, CLI, agent skill"
+
 #: content/guides.ts
 msgid "MCP server and CLI on every install, including hosted Free"
 msgstr "MCP server and CLI on every install, including hosted Free"
 
-#: content/competitors.ts
 #: content/guides.ts
 msgid "MCP server, REST API with webhooks, CLI, agent skill"
 msgstr "MCP server, REST API with webhooks, CLI, agent skill"
@@ -3454,16 +3457,16 @@ msgid "OpenShorts hosted pricing, checked {checked}"
 msgstr "OpenShorts hosted pricing, checked {checked}"
 
 #: content/competitors.ts
-msgid "OpenShorts is wider: dubbing, AI UGC videos, a YouTube studio, publishing. Reelsaw is deeper on the thing both tools are for, turning long video into good clips: how moments are ranked, how filler cuts are verified, what the editor can override, and how a shared install runs. Both sell a hosted version at the same prices (Free, then $12, $29 and $59 a month, metered in minutes of source video). If the core capability and control over it are what you are choosing on, Reelsaw is the stronger pick; the rest of this page shows why, and where OpenShorts wins instead."
-msgstr "OpenShorts is wider: dubbing, AI UGC videos, a YouTube studio, publishing. Reelsaw is deeper on the thing both tools are for, turning long video into good clips: how moments are ranked, how filler cuts are verified, what the editor can override, and how a shared install runs. Both sell a hosted version at the same prices (Free, then $12, $29 and $59 a month, metered in minutes of source video). If the core capability and control over it are what you are choosing on, Reelsaw is the stronger pick; the rest of this page shows why, and where OpenShorts wins instead."
+msgid "OpenShorts is wider: dubbing, AI UGC videos, a YouTube studio, and Autopilot for every new upload on a YouTube channel. Reelsaw is deeper on the thing both tools are for, turning long video into good clips: how moments are ranked, how filler cuts are verified, what the editor can override, and how a shared install runs. Both sell a hosted version at the same monthly prices (Free, then $12, $29 and $59 a month, metered in minutes of source video), with different allowances. If the core capability and control over it are what you are choosing on, Reelsaw is the stronger pick; the rest of this page shows why, and where OpenShorts wins instead."
+msgstr "OpenShorts is wider: dubbing, AI UGC videos, a YouTube studio, and Autopilot for every new upload on a YouTube channel. Reelsaw is deeper on the thing both tools are for, turning long video into good clips: how moments are ranked, how filler cuts are verified, what the editor can override, and how a shared install runs. Both sell a hosted version at the same monthly prices (Free, then $12, $29 and $59 a month, metered in minutes of source video), with different allowances. If the core capability and control over it are what you are choosing on, Reelsaw is the stronger pick; the rest of this page shows why, and where OpenShorts wins instead."
 
 #: content/guides.ts
 msgid "OpenShorts README"
 msgstr "OpenShorts README"
 
 #: content/competitors.ts
-msgid "OpenShorts README, checked {checked} (Gemini requirement, providers, hardware, hosted pricing)"
-msgstr "OpenShorts README, checked {checked} (Gemini requirement, providers, hardware, hosted pricing)"
+msgid "OpenShorts README, checked {checked} (Gemini requirement, providers, hardware, features)"
+msgstr "OpenShorts README, checked {checked} (Gemini requirement, providers, hardware, features)"
 
 #: content/competitors.ts
 msgid "OpenShorts self-hosted"
@@ -3722,8 +3725,8 @@ msgid "Podcast to shorts without paying by the minute"
 msgstr "Podcast to shorts without paying by the minute"
 
 #: content/guides.ts
-msgid "Podcast to shorts: speaker reframing, filler cuts, no meter"
-msgstr "Podcast to shorts: speaker reframing, filler cuts, no meter"
+msgid "Podcast to shorts: speaker reframing, filler cuts"
+msgstr "Podcast to shorts: speaker reframing, filler cuts"
 
 #: content/guides.ts
 msgid "Podcasts are the worst case for per-minute pricing: long episodes, two or three faces, and a lot of 'um' between the good parts. Reelsaw was built around that shape: it chunks long transcripts without losing the middle, stacks speakers when it cannot pick one, and cuts fillers with cuts it has checked."
@@ -4184,8 +4187,8 @@ msgid "Reelsaw vs OpenShorts: fully local, and any model you want"
 msgstr "Reelsaw vs OpenShorts: fully local, and any model you want"
 
 #: app/alternatives/page.tsx
-msgid "Reelsaw vs Opus Clip, Klap, Vizard, Submagic and more"
-msgstr "Reelsaw vs Opus Clip, Klap, Vizard, Submagic and more"
+msgid "Reelsaw vs Opus Clip, Klap, Vizard and more"
+msgstr "Reelsaw vs Opus Clip, Klap, Vizard and more"
 
 #: content/competitors.ts
 msgid "Reelsaw vs Opus Clip: a self-hosted, open-source AI clipper with no watermark and no credits, compared with Opus Clip's Free, $15 and $29 plans."
@@ -4434,8 +4437,8 @@ msgid "Self-hosted: everything, no plan, no meter. Hosted: your first video free
 msgstr "Self-hosted: everything, no plan, no meter. Hosted: your first video free up to 60 minutes, then 20 minutes a month"
 
 #: content/competitors.ts
-msgid "Self-hosted: everything. Cloud: first video up to 60 minutes, then 20 minutes a month, with a watermark and 2 to 4 clips a video"
-msgstr "Self-hosted: everything. Cloud: first video up to 60 minutes, then 20 minutes a month, with a watermark and 2 to 4 clips a video"
+msgid "Self-hosted: everything. Cloud: first video up to 30 minutes, then 20 minutes a month, with a watermark, 2 to 4 clips a video and the first 2 downloadable"
+msgstr "Self-hosted: everything. Cloud: first video up to 30 minutes, then 20 minutes a month, with a watermark, 2 to 4 clips a video and the first 2 downloadable"
 
 #: content/guides.ts
 msgid "Self-hosted: none, ever. Hosted: first video up to 60 min, then 20 min/mo with watermark"
@@ -4747,10 +4750,6 @@ msgstr "The Free plan costs nothing and has the limits shown on the pricing page
 msgid "The hiring mistake"
 msgstr "The hiring mistake"
 
-#: content/competitors.ts
-msgid "The hosted prices are the same on purpose: pick on the pipeline and the licence, not the bill."
-msgstr "The hosted prices are the same on purpose: pick on the pipeline and the licence, not the bill."
-
 #: app/pricing/page.tsx
 msgid "The hosted service runs Reelsaw on our machines with cloud models: nothing to install, priced by minutes of source video a month, and every plan has every feature, including the MCP server for agents. The software is AGPL-3.0, so you can also install it on your own machine with no plan, no meter and no watermark."
 msgstr "The hosted service runs Reelsaw on our machines with cloud models: nothing to install, priced by minutes of source video a month, and every plan has every feature, including the MCP server for agents. The software is AGPL-3.0, so you can also install it on your own machine with no plan, no meter and no watermark."
@@ -4770,6 +4769,10 @@ msgstr "The link may be old. Everything about Reelsaw is on the home page."
 #: components/feature-tabs.tsx
 msgid "The model reads the timed transcript, keeps the moments that stand on their own and ranks them head to head. Each clip arrives with its score, the rubric behind it and a one-line reason, so you can disagree with it in a click."
 msgstr "The model reads the timed transcript, keeps the moments that stand on their own and ranks them head to head. Each clip arrives with its score, the rubric behind it and a one-line reason, so you can disagree with it in a click."
+
+#: content/competitors.ts
+msgid "The monthly prices match; the allowances differ. Reelsaw gives a longer free first video (60 minutes against 30) and two months free on yearly billing; OpenShorts gives more Starter minutes (150 against 100), rolls unused minutes over, and discounts yearly Creator and Pro further."
+msgstr "The monthly prices match; the allowances differ. Reelsaw gives a longer free first video (60 minutes against 30) and two months free on yearly billing; OpenShorts gives more Starter minutes (150 against 100), rolls unused minutes over, and discounts yearly Creator and Pro further."
 
 #: components/pipeline-film.tsx
 msgid "The one metric"
@@ -5070,8 +5073,8 @@ msgid "Usage: minutes processed, storage used, model calls and their cost, which
 msgstr "Usage: minutes processed, storage used, model calls and their cost, which the app shows you and we use for the plan limits."
 
 #: app/pricing/page.tsx
-msgid "Use app.reelsaw.com from $0: a Free plan, then Starter $12, Creator $29 and Pro $59 a month, metered in minutes of source video. Or self-host Reelsaw for $0."
-msgstr "Use app.reelsaw.com from $0: a Free plan, then Starter $12, Creator $29 and Pro $59 a month, metered in minutes of source video. Or self-host Reelsaw for $0."
+msgid "Use app.reelsaw.com from $0: a Free plan, then Starter $12, Creator $29 and Pro $59 a month, metered in minutes of source video, or self-host for $0."
+msgstr "Use app.reelsaw.com from $0: a Free plan, then Starter $12, Creator $29 and Pro $59 a month, metered in minutes of source video, or self-host for $0."
 
 #: app/(guides)/[slug]/opengraph-image.tsx
 #: app/(guides)/[slug]/page.tsx
@@ -5605,8 +5608,8 @@ msgid "Yes, through Buffer by default: each clip is added to your Buffer queue (
 msgstr "Yes, through Buffer by default: each clip is added to your Buffer queue (or saved as a draft to review) with its caption and hashtags, on the channels you list. Buffer fetches the video from the clip's share link when the post goes out; links last 90 days by default and can be revoked. A disabled branch uploads to YouTube Shorts directly with n8n's YouTube node (private until you change it), and another POSTs each clip to your own endpoint."
 
 #: content/competitors.ts
-msgid "Yes, through Upload-Post: TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky, with scheduling; YouTube title and thumbnail studio"
-msgstr "Yes, through Upload-Post: TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky, with scheduling; YouTube title and thumbnail studio"
+msgid "Yes, through Upload-Post: TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky, with scheduling; Autopilot clips new YouTube uploads and schedules the best clips (paid Cloud plans); YouTube title and thumbnail studio"
+msgstr "Yes, through Upload-Post: TikTok, Instagram, YouTube, Facebook, LinkedIn, Threads and Bluesky, with scheduling; Autopilot clips new YouTube uploads and schedules the best clips (paid Cloud plans); YouTube title and thumbnail studio"
 
 #: content/competitors.ts
 msgid "Yes, vidyo.ai was renamed quso.ai. Its pricing on {checked} ran from a 75-credit free plan (720p with a quso.ai watermark) to a $49-a-month Growth plan with 600 credits."
@@ -5701,8 +5704,8 @@ msgid "Yes. Any tool that sends HTTP can call Reelsaw's MCP endpoint (one POST w
 msgstr "Yes. Any tool that sends HTTP can call Reelsaw's MCP endpoint (one POST with a tools/call body and your API key as a Bearer token), and any catch hook can be added under Settings, Webhooks. The app saves you writing those calls and subscribing by hand. Make and n8n have ready-made versions of the same pipeline."
 
 #: content/competitors.ts
-msgid "Yes. Both can be driven from Claude Code, Claude Desktop, Cursor or a script. OpenShorts also has a REST API with webhooks and a pip-installable CLI; Reelsaw's CLI is an operator tool inside the container, and its MCP server can use OAuth so claude.ai connectors sign in through the browser."
-msgstr "Yes. Both can be driven from Claude Code, Claude Desktop, Cursor or a script. OpenShorts also has a REST API with webhooks and a pip-installable CLI; Reelsaw's CLI is an operator tool inside the container, and its MCP server can use OAuth so claude.ai connectors sign in through the browser."
+msgid "Yes. Both can be driven from Claude Code, Claude Desktop, Cursor or a script. OpenShorts also has a REST API with webhooks and a pip-installable CLI; its hosted MCP server also signs in with OAuth as a Claude or ChatGPT connector. Reelsaw's CLI is an operator tool inside the container, and its MCP server can use OAuth too, so claude.ai connectors sign in through the browser."
+msgstr "Yes. Both can be driven from Claude Code, Claude Desktop, Cursor or a script. OpenShorts also has a REST API with webhooks and a pip-installable CLI; its hosted MCP server also signs in with OAuth as a Claude or ChatGPT connector. Reelsaw's CLI is an operator tool inside the container, and its MCP server can use OAuth too, so claude.ai connectors sign in through the browser."
 
 #: content/guides.ts
 msgid "Yes. Pick ranges on the timeline before anything downloads, take the video's Most replayed peaks, or send ranges from a script through the MCP server or the CLI. Only the ranges are downloaded, transcribed and counted against your minutes, and each range either finds clips inside it or is the clip."
@@ -5861,8 +5864,8 @@ msgid "You want clips to exist longer than 3 days without paying for storage."
 msgstr "You want clips to exist longer than 3 days without paying for storage."
 
 #: content/competitors.ts
-msgid "You want dubbing, UGC generation or direct publishing from the same tool."
-msgstr "You want dubbing, UGC generation or direct publishing from the same tool."
+msgid "You want dubbing, UGC generation or hands-off clipping of every new YouTube upload from the same tool."
+msgstr "You want dubbing, UGC generation or hands-off clipping of every new YouTube upload from the same tool."
 
 #: content/competitors.ts
 msgid "You want filler removal you can audit: every cut is listed with accept and reject, and verified by forced alignment."

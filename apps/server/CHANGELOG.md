@@ -1,5 +1,13 @@
 # @reelsaw/server
 
+## 0.59.7
+
+### Patch Changes
+
+- [#478](https://github.com/osbytes/reelsaw/pull/478) [`a0aec42`](https://github.com/osbytes/reelsaw/commit/a0aec42d8de1bc3d163e1e0123787f3ced28b363) Thanks [@dillonstreator](https://github.com/dillonstreator)! - Clip windows downloaded through an `http://` proxy with a username and password now go through the same local bridge as `https://` proxies. ffmpeg only sends proxy credentials after a `407` challenge, so a proxy that answers an unauthenticated request with another error (such as `400 Bad Request`) failed every full-quality window, and clips rendered from the preview copy.
+
+- [#476](https://github.com/osbytes/reelsaw/pull/476) [`c94fe40`](https://github.com/osbytes/reelsaw/commit/c94fe40420c064cb4631aec6c05a237392df4b80) Thanks [@dillonstreator](https://github.com/dillonstreator)! - Update the bundled yt-dlp to 2026.12.12 (was 2026.08.19), which brings four months of YouTube extractor fixes and no longer forwards `Authorization` or `Proxy-Authorization` headers to a redirect target.
+
 ## 0.59.6
 
 ### Patch Changes
